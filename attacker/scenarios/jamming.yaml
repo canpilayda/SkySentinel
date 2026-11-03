@@ -1,0 +1,7 @@
+name: jamming
+description: Paket düşürme + çöp paketle doldurma.
+attack: jamming
+seed: 500
+duration_s: 60
+params: {start_s: 15, duration_s: 30, drop_rate: 0.6, flood_hz: 50}
+expected: "Paket kaybı ve geçersiz paket oranından karıştırma şüphesi; H4 < 5 sn."

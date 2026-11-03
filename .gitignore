@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# PlatformIO
+firmware/.pio/
+firmware/.vscode/
+
+# Gizli anahtarlar (asla depoya koyma!)
+keys/*.hex
+keys/*.key
+!keys/README.md
+
+# Büyük veri ve modeller
+data/raw/**
+data/processed/**
+data/external/**
+!data/**/.gitkeep
+!data/**/README.md
+models/*.joblib
+models/*.pkl
+
+# ArduPilot SITL çıktıları
+logs/
+eeprom.bin
+mav.parm
+mav.tlog*
+
+# Streamlit / IDE
+.streamlit/secrets.toml
+.idea/
+.DS_Store

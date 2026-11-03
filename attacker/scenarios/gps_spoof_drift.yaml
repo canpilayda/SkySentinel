@@ -1,0 +1,6 @@
+name: gps_spoof_drift
+description: SITL'de GPS konumunu 0.5 m/s ile yavaşça kaydırma.
+attack: gps_spoof
+runner: "python -m attacker.gps_spoof --mode drift --rate-mps 0.5 --duration 60"
+seed: 700
+expected: "Yavaş kaydırma ayrı raporlanır (H3); tespit gecikmesi ölçülür (H4)."

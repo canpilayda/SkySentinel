@@ -1,0 +1,7 @@
+name: replay
+description: Kaydedilmiş geçerli komut her saniye tekrar gönderilir.
+attack: replay
+seed: 200
+duration_s: 60
+params: {start_s: 20, duration_s: 30, interval_s: 1.0}
+expected: "Tüm tekrarlar sayaç kontrolüyle reddedilir (%100, H2)."

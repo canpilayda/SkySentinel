@@ -1,0 +1,7 @@
+# Wokwi VS Code eklentisi ayarı. Önce `pio run` ile derle, sonra
+# "Wokwi: Start Simulator". Python, rfc2217://localhost:4000 ile bağlanır.
+[wokwi]
+version = 1
+firmware = '.pio/build/esp32dev/firmware.bin'
+elf = '.pio/build/esp32dev/firmware.elf'
+rfc2217ServerPort = 4000

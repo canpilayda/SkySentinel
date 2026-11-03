@@ -1,0 +1,7 @@
+{
+  "name": "sslink",
+  "version": "0.1.0",
+  "description": "SkySentinel taşınabilir güvenlik çekirdeği: seri çerçeve, güvenli paket, replay, kilit, GPS kontrolü, MAVLink ayırıcı",
+  "frameworks": "*",
+  "platforms": "*"
+}

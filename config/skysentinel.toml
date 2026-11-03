@@ -1,0 +1,40 @@
+# SkySentinel ortak ayar dosyası (Python tarafı).
+# Firmware tarafındaki karşılıkları: firmware/include/config.h
+# Bir değeri değiştirirsen iki dosyayı birlikte güncelle!
+
+[session]
+# 8 baytlık oturum değeri (hex). Nonce = session_id | yön | 000000 | sayaç
+session_id = "5353454E54314E4C"   # "SSENT1NL"
+key_file = "keys/dev_key.hex"
+
+[wokwi]
+rfc2217_url = "rfc2217://localhost:4000"
+baudrate = 115200
+
+[sitl]
+# ArduPilot SITL (sim_vehicle.py) MAVLink çıkışı
+mavlink_url = "udp:127.0.0.1:14550"
+
+# Yerel UDP portları: köprü (hava tarafı) <-> kanal simülatörü <-> yer istasyonu
+[channel]
+air_listen = 15010      # kanal sim. hava tarafından paket alır
+air_send = 15011        # kanal sim. hava tarafına (köprüye) paket gönderir
+ground_listen = 15020   # kanal sim. yer tarafından paket alır
+ground_send = 15021     # kanal sim. yer istasyonuna paket gönderir
+delay_ms = 20
+loss_rate = 0.01
+
+[thresholds]
+# İP1'de sayısal olarak kesinleştirilecek (KT1). Firmware ile aynı tutulmalı.
+invalid_window_s = 5
+invalid_max_in_window = 10      # aşılırsa kötüye kullanım kilidi
+lockout_s = 30
+gps_baro_alt_diff_m = 8.0       # ŞÜPHELİ eşiği
+gps_baro_vz_diff_mps = 2.0
+packet_loss_jamming = 0.30      # karıştırma şüphesi
+agent_trigger_state = "SUSPECT" # SUSPECT veya ATTACK
+
+[ground]
+log_dir = "data/raw"
+window_s = 2.0
+model_path = "models/rf_gps_spoof.joblib"

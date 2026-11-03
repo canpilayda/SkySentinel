@@ -1,0 +1,6 @@
+name: gps_spoof_step
+description: SITL'de GPS konumuna ani 50 m kuzey kaydırması.
+attack: gps_spoof
+runner: "python -m attacker.gps_spoof --mode step --north-m 50"
+seed: 600
+expected: "Fizik kontrolü ve ML tespit eder; GPS'e dayalı eve dönüş tetiklenmez (H6)."

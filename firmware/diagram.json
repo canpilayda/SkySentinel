@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "author": "İlayda Canpolat",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu", "top": -140, "left": 160, "attrs": {} },
+    { "type": "board-bmp180", "id": "baro", "top": -140, "left": 300, "attrs": { "pressure": "101325", "temperature": "24" } },
+    { "type": "board-ssd1306", "id": "oled", "top": -140, "left": 20, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-led", "id": "led_g", "top": 60, "left": -140, "attrs": { "color": "green", "label": "NORMAL" } },
+    { "type": "wokwi-led", "id": "led_y", "top": 110, "left": -140, "attrs": { "color": "yellow", "label": "SUPHELI" } },
+    { "type": "wokwi-led", "id": "led_r", "top": 160, "left": -140, "attrs": { "color": "red", "label": "SALDIRI" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 90, "left": -90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 140, "left": -90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r3", "top": 190, "left": -90, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz", "top": 230, "left": -150, "attrs": { "volume": "0.1" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:3V3", "imu:VCC", "red", [] ],
+    [ "esp:GND.1", "imu:GND", "black", [] ],
+    [ "esp:D21", "imu:SDA", "green", [] ],
+    [ "esp:D22", "imu:SCL", "blue", [] ],
+
+    [ "esp:3V3", "baro:VCC", "red", [] ],
+    [ "esp:GND.1", "baro:GND", "black", [] ],
+    [ "esp:D21", "baro:SDA", "green", [] ],
+    [ "esp:D22", "baro:SCL", "blue", [] ],
+
+    [ "esp:3V3", "oled:VCC", "red", [] ],
+    [ "esp:GND.1", "oled:GND", "black", [] ],
+    [ "esp:D21", "oled:SDA", "green", [] ],
+    [ "esp:D22", "oled:SCL", "blue", [] ],
+
+    [ "esp:D25", "r1:1", "green", [] ],
+    [ "r1:2", "led_g:A", "green", [] ],
+    [ "led_g:C", "esp:GND.2", "black", [] ],
+    [ "esp:D26", "r2:1", "gold", [] ],
+    [ "r2:2", "led_y:A", "gold", [] ],
+    [ "led_y:C", "esp:GND.2", "black", [] ],
+    [ "esp:D27", "r3:1", "red", [] ],
+    [ "r3:2", "led_r:A", "red", [] ],
+    [ "led_r:C", "esp:GND.2", "black", [] ],
+
+    [ "esp:D13", "bz:2", "purple", [] ],
+    [ "bz:1", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

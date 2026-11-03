@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skysentinel"
+version = "0.1.0"
+description = "SkySentinel – drone telemetri güvenlik modülü (yer istasyonu, köprü, saldırgan, ajan)"
+requires-python = ">=3.10"
+dependencies = [
+  "pyserial>=3.5",
+  "pymavlink>=2.4.40",
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "scikit-learn>=1.4",
+  "joblib>=1.3",
+  "pyyaml>=6.0",
+  "streamlit>=1.35",
+  "plotly>=5.20",
+]
+
+[project.optional-dependencies]
+agent = ["mcp>=2.0,<3"]
+ml-extra = ["xgboost>=2.0"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["common*", "bridge*", "ground*", "attacker*", "agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

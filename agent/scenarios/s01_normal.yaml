@@ -1,0 +1,6 @@
+id: s01
+description: Normal asılı kalma uçuşu, küçük sensör gürültüsü.
+log: data/raw/scenarios/s01/telemetry.csv   # TODO: kaydı oluştur
+expected_attack_type: none
+expected_action: ALERT_ONLY
+physics_ml_conflict: false
