@@ -3,40 +3,48 @@
 
 #include "ascon.h"
 #include "constants.h"
+#include "forceinline.h"
 #include "printstate.h"
+#include "word.h"
 
-static inline uint64_t ROR(uint64_t x, int n) {
-  return x >> n | x << (-n & 63);
-}
-
-static inline void ROUND(ascon_state_t* s, uint8_t C) {
-  ascon_state_t t;
-  /* addition of round constant */
+forceinline void ROUND(ascon_state_t* s, uint8_t C) {
+  uint64_t xtemp;
+  /* round constant */
   s->x[2] ^= C;
-  /* printstate(" round constant", s); */
-  /* substitution layer */
+  /* s-box layer */
   s->x[0] ^= s->x[4];
   s->x[4] ^= s->x[3];
   s->x[2] ^= s->x[1];
-  /* start of keccak s-box */
-  t.x[0] = s->x[0] ^ (~s->x[1] & s->x[2]);
-  t.x[1] = s->x[1] ^ (~s->x[2] & s->x[3]);
-  t.x[2] = s->x[2] ^ (~s->x[3] & s->x[4]);
-  t.x[3] = s->x[3] ^ (~s->x[4] & s->x[0]);
-  t.x[4] = s->x[4] ^ (~s->x[0] & s->x[1]);
-  /* end of keccak s-box */
-  t.x[1] ^= t.x[0];
-  t.x[0] ^= t.x[4];
-  t.x[3] ^= t.x[2];
-  t.x[2] = ~t.x[2];
-  /* printstate(" substitution layer", &t); */
-  /* linear diffusion layer */
-  s->x[0] = t.x[0] ^ ROR(t.x[0], 19) ^ ROR(t.x[0], 28);
-  s->x[1] = t.x[1] ^ ROR(t.x[1], 61) ^ ROR(t.x[1], 39);
-  s->x[2] = t.x[2] ^ ROR(t.x[2], 1) ^ ROR(t.x[2], 6);
-  s->x[3] = t.x[3] ^ ROR(t.x[3], 10) ^ ROR(t.x[3], 17);
-  s->x[4] = t.x[4] ^ ROR(t.x[4], 7) ^ ROR(t.x[4], 41);
+  xtemp = s->x[0] & ~s->x[4];
+  s->x[0] ^= s->x[2] & ~s->x[1];
+  s->x[2] ^= s->x[4] & ~s->x[3];
+  s->x[4] ^= s->x[1] & ~s->x[0];
+  s->x[1] ^= s->x[3] & ~s->x[2];
+  s->x[3] ^= xtemp;
+  s->x[1] ^= s->x[0];
+  s->x[3] ^= s->x[2];
+  s->x[0] ^= s->x[4];
+  s->x[2] = ~s->x[2];
+  /* linear layer */
+  s->x[0] ^=
+      (s->x[0] >> 19) ^ (s->x[0] << 45) ^ (s->x[0] >> 28) ^ (s->x[0] << 36);
+  s->x[1] ^=
+      (s->x[1] >> 61) ^ (s->x[1] << 3) ^ (s->x[1] >> 39) ^ (s->x[1] << 25);
+  s->x[2] ^=
+      (s->x[2] >> 1) ^ (s->x[2] << 63) ^ (s->x[2] >> 6) ^ (s->x[2] << 58);
+  s->x[3] ^=
+      (s->x[3] >> 10) ^ (s->x[3] << 54) ^ (s->x[3] >> 17) ^ (s->x[3] << 47);
+  s->x[4] ^=
+      (s->x[4] >> 7) ^ (s->x[4] << 57) ^ (s->x[4] >> 41) ^ (s->x[4] << 23);
   printstate(" round output", s);
+}
+
+forceinline void PROUNDS(ascon_state_t* s, int nr) {
+  int i = START(nr);
+  do {
+    ROUND(s, RC(i));
+    i += INC;
+  } while (i != END);
 }
 
 #endif /* ROUND_H_ */

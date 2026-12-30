@@ -1,0 +1,13 @@
+{
+ "ad": "GPS sahteciliği: yavaş irtifa",
+ "seed": 42,
+ "loss": 0.02,
+ "attacks": [
+  {
+   "type": "gps_spoof",
+   "mode": "slow_alt",
+   "rate": 4,
+   "start_s": 6
+  }
+ ]
+}

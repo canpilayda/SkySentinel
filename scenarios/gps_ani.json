@@ -1,0 +1,13 @@
+{
+ "ad": "GPS sahteciliği: ani irtifa",
+ "seed": 42,
+ "loss": 0.02,
+ "attacks": [
+  {
+   "type": "gps_spoof",
+   "mode": "jump_alt",
+   "size": 200,
+   "start_s": 12
+  }
+ ]
+}

@@ -1,94 +1,91 @@
 # SkySentinel
 
-**Drone telemetrisi için ESP32 tabanlı güvenlik modülü** · Gömülü Sistemler dersi
-bitirme projesi · İlayda Canpolat · 2026–2027 Güz (14 hafta)
+Şifreli roket telemetrisi, saldırı simülatörü, yer istasyonu ve Claude güvenlik ajanı. Kapsam şimdilik yalnızca roket.
+Ölçüm sonuçları ve sınırlar: [SONUCLAR.md](SONUCLAR.md)
 
-Drone'un uçuş kontrolcüsü ile telsizi arasına takılan ESP32 modülü, telemetriyi
-ve komutları **Ascon-AEAD128** (NIST SP 800-232) ile şifreleyip doğrular. Yer
-istasyonu GPS sahteciliğini ve karıştırmayı sensör karşılaştırması ve makine
-öğrenmesiyle yakalar. Tek bir Claude ajanı alarmı operatöre açıklar ve operatör
-onayıyla müdahale önerir. Her şey simülasyondadır: Wokwi (ESP32) + ArduPilot
-SITL (drone) + Python (kanal, saldırgan, yer istasyonu).
+## 1. Kurulum (bir kez)
+
+Python 3.12+ gerekir (makine öğrenmesi modeli için scikit-learn 1.10.0 kurulur). Bu klasörde bir terminal aç:
 
 ```
-ArduPilot SITL ─MAVLink─► bridge/ ─UART(RFC2217)─► ESP32 güvenlik modülü (Wokwi)
-                                                        │ Ascon-AEAD128 + sayaç
-                                                        ▼
-                     yer istasyonu ◄── kanal sim. + saldırgan (attacker/)
-                     (ground/)  ──► Claude ajanı (agent/, MCP) ──► operatör onayı
+python -m venv .venv
+.venv\Scripts\activate            (Mac/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+python -m pytest -q
 ```
 
-## Klasör yapısı
+Son satırda `23 passed` görmelisin. Windows'ta C++ derleyicisi ayrıca gerekmez, `ziglang` paketi yeter.
 
-| Klasör | İçerik | İş paketi |
-| --- | --- | --- |
-| `firmware/` | ESP32 firmware (PlatformIO + Arduino), `diagram.json`, `wokwi.toml`, birim testleri | İP2, İP3 |
-| `firmware/lib/sslink/` | Taşınabilir güvenlik çekirdeği: çerçeve, güvenli paket, replay, kilit, GPS kontrolü | İP3 |
-| `firmware/lib/ascon/` | Resmi ascon-c `asconaead128/ref` (CC0) | İP3 |
-| `common/` | Python ortak kodu: çerçeve, güvenli paket, ayarlar, pyascon | İP2, İP3 |
-| `bridge/` | SITL ↔ Wokwi ↔ kanal köprüsü, RFC2217 testi | İP2 |
-| `attacker/` | Kanal simülatörü, 6 saldırı, senaryo kütüphanesi | İP4 |
-| `ground/` | Alıcı, komut gönderici, özellikler, fizik kontrolü, ML, Streamlit | İP3, İP5 |
-| `agent/` | Claude ajanı için MCP sunucusu (7 araç), istemler, H5 senaryoları | İP6 |
-| `config/` | Ortak ayarlar (`skysentinel.toml`) – firmware karşılığı `firmware/include/config.h` | – |
-| `data/` | Ham kayıtlar, işlenmiş özellikler, dış veri setleri (depoya girmez) | İP5 |
-| `docs/` | Gereksinim/tehdit modeli, protokol, mimari, ölçüm planı, raporlar, şablonlar | İP1, İP7 |
-| `tests/` | Python birim testleri (`pytest`) | – |
+## 2. İlk uçuş (Wokwi gerekmez)
 
-## Hızlı başlangıç
-
-```bash
-# 1) Python ortamı
-python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -r requirements.txt && pip install -e .
-python -m common.keygen > keys/dev_key.hex
-pytest                                               # Python testleri
-
-# 2) Firmware (VS Code + PlatformIO + Wokwi eklentisi)
-cd firmware
-pio test -e native      # bilgisayarda birim testleri (Ascon KAT dahil)
-pio run                 # ESP32 derlemesi
-# VS Code: "Wokwi: Start Simulator"
-
-# 3) İlk iş – en riskli adım: Wokwi <-> Python bağlantısı
-python -m bridge.rfc2217_smoke_test
+```
+python -m skysentinel.station --senaryo gps_ani
 ```
 
-> Geliştirme anahtarı: Wokwi'de ilk denemelerde firmware `DEV_KEY`
-> (`firmware/include/config.h`) kullanır. Python tarafında aynı anahtarı
-> kullanmak için `keys/dev_key.hex` içine `000102030405060708090A0B0C0D0E0F`
-> yaz. Ayrıntı: `keys/README.md`.
+Tarayıcıda http://127.0.0.1:8765 adresini aç. Roket 8. saniyede kalkar, kalkıştan 12 saniye sonra sahte GPS başlar ve alarm çıkar.
+Terminal ayrıca **operatör PIN'ini** yazar. Diğer senaryolar: `temiz`, `gps_yavas`, `gps_yatay`, `dinleme`, `replay`, `geciktirme`,
+`sahte_komut`, `veri_bozma`, `karistirma`, `cop_sel`, `yeniden_baslama`.
 
-## Uçtan uca çalıştırma (İP2 sonrası)
+Burada çalışan uçuş kodu, ESP32'ye yüklenen kodun aynısıdır (`firmware/lib/skycore`), PC için derlenir.
 
-| Terminal | Komut |
-| --- | --- |
-| 1 | `sim_vehicle.py -v ArduCopter --console --map --out=udp:127.0.0.1:14550` |
-| 2 | VS Code'da Wokwi simülasyonu |
-| 3 | `python -m attacker.channel_sim` (veya `python -m attacker.run_scenario attacker/scenarios/replay.yaml`) |
-| 4 | `python -m bridge.sitl_bridge` |
-| 5 | `python -m ground.receiver` |
-| 6 | `streamlit run ground/app.py` |
-| 7 | `claude` (depo kökünde; `.mcp.json` ajan araçlarını yükler) |
+## 3. Wokwi'deki ESP32 ile
 
-## Hedefler
+1. VS Code'a **PlatformIO IDE** ve **Wokwi Simulator** eklentilerini kur, Wokwi lisansını etkinleştir (F1 → *Wokwi: Request a New License*).
+2. VS Code'da `firmware` klasörünü aç. PlatformIO ile derle (✓ düğmesi ya da `pio run`).
+3. `diagram.json` dosyasını aç, simülasyonu başlat. OLED'de "Veri bekleniyor" yazar. Simülatör sekmesi **görünür kalmalı**, yoksa durur.
+4. Ana klasördeki terminalde: `python -m skysentinel.station --senaryo gps_ani --arac wokwi`
 
-| No | Hedef | Ölçüt |
-| --- | --- | --- |
-| H1 | Şifreleme performansı | Paket başına şifreleme + doğrulama < 10 ms (µs olarak raporla) |
-| H2 | Kriptografik koruma | Replay, sahte komut, veri bozma %100 engellenir |
-| H3 | GPS sahteciliği tespiti | F1 ≥ 0,90 (ani ve yavaş kaydırma ayrı) |
-| H4 | Tespit gecikmesi | < 5 sn |
-| H5 | Ajan teşhis doğruluğu | 20 senaryoda ≥ %90 |
-| H6 | Fail-safe | Drone'un güvenli davranışı hiçbir senaryoda engellenmez |
+Wokwi yavaş çalışırsa (simülatörde %100'ün altı) veri birikir; başka programları kapat. `yeniden_baslama` senaryosunda karta yeniden başlatma komutu gider.
 
-Ölçüm yöntemi: `docs/04_olcum_plani.md` · Protokol: `docs/02_protokol.md`
+## 4. Claude ajanı
 
-## Durum
+Yer istasyonu çalışırken **bu klasörde** `claude` aç. `.mcp.json` araçları kendisi tanıtır; ilk açılışta izin ver, sonra `/olay` yaz.
+Sanal ortam etkin olmalı (`python` komutu oradan gelir). Ajan bir eylem önerir, sen ekranda PIN'le onaylarsın, komut ancak o zaman gider.
 
-- [x] Depo iskeleti, protokol çekirdeği (C++ ve Python, aynı test vektörüyle doğrulandı)
-- [ ] KT1 Gereksinim ve tehdit modeli · [ ] KT2 SITL→modül→yer akışı · [ ] KT3 vize demosu
-- [ ] KT4 Saldırgan · [ ] KT5 ML (F1 ≥ 0,90) · [ ] KT6 Ajan · [ ] KT7 Final
+Ajanın doğruluğunu ölçmek (H5) kullanım limitinden yer: `python -m skysentinel.agent_eval --n 1` ile başla.
 
-## Lisanslar
-Proje kodu: ders projesi. `firmware/lib/ascon` ve `common/third_party/pyascon`: CC0 1.0.
+## 5. Yapı
+
+| Yer | İçerik |
+|---|---|
+| `firmware/lib/skycore/src/flight.cpp` | Uçuş evreleri, paraşüt kararı, GPS denetimi |
+| `firmware/lib/skycore/src/security.cpp` | Ascon, nonce ve sayaç, komut denetimi |
+| `firmware/lib/skycore/src/config.h` | Bütün eşikler |
+| `firmware/src/main.cpp` | ESP32 görevleri: 1. çekirdek uçuş, 0. çekirdek şifreleme ve telsiz |
+| `skysentinel/flightsim.py` | Roket fiziği, gürültülü sensörler, OpenRocket CSV oynatıcı |
+| `skysentinel/attacks.py`, `channel.py` | Saldırgan ve telsiz kanalı |
+| `skysentinel/ground.py`, `ml.py` | Yer istasyonu, kurallar, modeller |
+| `skysentinel/station.py`, `ekran.html` | Canlı sunucu ve ekran |
+| `skysentinel/mcp_server.py` | Ajanın yedi aracı |
+| `skysentinel/experiments.py` | H2, H3, H4, H6 deneyleri: `python -m skysentinel.experiments` |
+
+Kendi OpenRocket uçuşun için simülasyonu SI birimleriyle CSV'ye aktar ve senaryo dosyasına `"flight": "profiles/ucus.csv"` ekle.
+
+## 6. Paket biçimi
+
+`| tür 1 | açılış no 2 | sayaç 4 | şifreli veri | etiket 16 |`: telemetri 83 bayt, komut 32 bayt. İlk 7 bayt açık gider ama doğrulanır.
+Nonce = `"SKY1" + yön + açılış no + sayaç`. Açılış numarası her güç verilişinde artar ve şifrelemeden **önce** kalıcı belleğe yazılır.
+Yazılamazsa telemetri hiç gönderilmez, çünkü nonce tekrarı gizliliği bozar. Yukarı ve aşağı yönün anahtarları ayrıdır.
+
+Komut ayrıca hedef açılış numarasını ve 1,5 saniyelik son kullanma anını taşır. Böylece yakalanıp bekletilen komut da reddedilir.
+
+## 7. Öneriden bilerek ayrılan yerler
+
+| Öneri | Burada | Neden |
+|---|---|---|
+| Çöp paket gelince komut kabulü kilitlenir | Yalnızca alarm verilir | Kilidi saldırgan kullanabiliyor: ölçümde operatör komutlarının yalnızca %7'si ulaştı |
+| GPS saldırısı telsiz kanalında | GPS alıcısının girişinde | Kanaldaki paket şifreli, içindeki GPS değiştirilemez |
+| Yalnızca sayaç | Sayaç + açılış no + son kullanma anı | Sayaç, geciktirilen komutu yakalamaz |
+| Streamlit arayüzü | Tek HTML sayfası | Ek paket istemez, onay düğmesi aynı yerde |
+| RF ya da XGBoost | Random Forest | İkisinden biri isteniyordu |
+| "İmzalı" komut | Doğrulama etiketli komut | Ascon simetriktir, dijital imza değildir |
+
+## 8. Gerçek rokette kullanmadan önce
+
+Bu yazılım gerçek bir uçuşta **denenmedi**. `config.h` içindeki `backup_timer_s` (20 s) kendi roketinin tepe süresine göre ayarlanmalı.
+Ateşleme hattına fiziksel emniyet anahtarı konmalı. IMU'nun Z ekseni burna, X ekseni doğuya bakmalı. Sürücü BMP180 içindir;
+BMP280 için ayrı sürücü yazılması gerekir. Önce ateşleme çıkışına LED bağlayıp yer testi yap.
+
+## Lisans ve kaynak
+
+`firmware/lib/ascon` ve test vektörleri: [ascon/ascon-c](https://github.com/ascon/ascon-c), CC0.

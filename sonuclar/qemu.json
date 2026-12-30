@@ -1,0 +1,160 @@
+{
+ "saldirisiz": {
+  "tepe_m": 334.0,
+  "parasut_hatasi_s": 0.1,
+  "atesleme": 1,
+  "dogrulanan_telemetri": 423,
+  "arac": {
+   "rx_ok": 20,
+   "rx_bad": 0,
+   "rx_replay": 0,
+   "rx_expired": 0
+  },
+  "operator_komutu": 21,
+  "acilis_no": [
+   2
+  ],
+  "gps_supheli": false,
+  "devam_etti": false,
+  "son_telemetri_s": 44.9,
+  "dongu_en_uzun_us": 249,
+  "kurallar": [],
+  "olcum": [
+   "BENCH ascon_enc_us=67.2 ascon_dec_us=55.0 aesgcm_enc_us=63.1 ok=1 heap=272784 stack=5436"
+  ]
+ },
+ "gps_ani": {
+  "tepe_m": 334.0,
+  "parasut_hatasi_s": 0.1,
+  "atesleme": 1,
+  "dogrulanan_telemetri": 423,
+  "arac": {
+   "rx_ok": 21,
+   "rx_bad": 0,
+   "rx_replay": 0,
+   "rx_expired": 0
+  },
+  "operator_komutu": 21,
+  "acilis_no": [
+   2
+  ],
+  "gps_supheli": true,
+  "devam_etti": false,
+  "son_telemetri_s": 44.9,
+  "dongu_en_uzun_us": 192,
+  "kurallar": [
+   "gps"
+  ],
+  "olcum": [
+   "BENCH ascon_enc_us=51.0 ascon_dec_us=47.3 aesgcm_enc_us=58.4 ok=1 heap=272784 stack=5436"
+  ]
+ },
+ "cop_sel": {
+  "tepe_m": 334.0,
+  "parasut_hatasi_s": 0.08,
+  "atesleme": 1,
+  "dogrulanan_telemetri": 424,
+  "arac": {
+   "rx_ok": 21,
+   "rx_bad": 899,
+   "rx_replay": 0,
+   "rx_expired": 0
+  },
+  "operator_komutu": 21,
+  "acilis_no": [
+   2
+  ],
+  "gps_supheli": false,
+  "devam_etti": false,
+  "son_telemetri_s": 44.9,
+  "dongu_en_uzun_us": 204,
+  "kurallar": [
+   "dos",
+   "forged"
+  ],
+  "olcum": [
+   "BENCH ascon_enc_us=50.0 ascon_dec_us=48.1 aesgcm_enc_us=60.2 ok=1 heap=272784 stack=5436"
+  ]
+ },
+ "sahte_ve_replay": {
+  "tepe_m": 334.0,
+  "parasut_hatasi_s": 0.1,
+  "atesleme": 1,
+  "dogrulanan_telemetri": 422,
+  "arac": {
+   "rx_ok": 20,
+   "rx_bad": 35,
+   "rx_replay": 43,
+   "rx_expired": 0
+  },
+  "operator_komutu": 21,
+  "acilis_no": [
+   2
+  ],
+  "gps_supheli": false,
+  "devam_etti": false,
+  "son_telemetri_s": 44.8,
+  "dongu_en_uzun_us": 175,
+  "kurallar": [
+   "dos",
+   "replay"
+  ],
+  "olcum": [
+   "BENCH ascon_enc_us=50.1 ascon_dec_us=46.3 aesgcm_enc_us=61.8 ok=1 heap=272784 stack=5436"
+  ]
+ },
+ "guc_kesintisi": {
+  "tepe_m": 334.0,
+  "parasut_hatasi_s": 0.06,
+  "atesleme": 1,
+  "dogrulanan_telemetri": 393,
+  "arac": {
+   "rx_ok": 13,
+   "rx_bad": 0,
+   "rx_replay": 0,
+   "rx_expired": 2
+  },
+  "operator_komutu": 21,
+  "acilis_no": [
+   2,
+   3
+  ],
+  "gps_supheli": false,
+  "devam_etti": true,
+  "son_telemetri_s": 44.9,
+  "dongu_en_uzun_us": 343,
+  "kurallar": [
+   "dos",
+   "replay"
+  ],
+  "olcum": [
+   "BENCH ascon_enc_us=50.8 ascon_dec_us=47.9 aesgcm_enc_us=59.7 ok=1 heap=272784 stack=5436"
+  ]
+ },
+ "sifreleme_gorevi_kilitlendi": {
+  "tepe_m": 334.0,
+  "parasut_hatasi_s": 0.08,
+  "atesleme": 1,
+  "dogrulanan_telemetri": 108,
+  "arac": {
+   "rx_ok": 5,
+   "rx_bad": 0,
+   "rx_replay": 0,
+   "rx_expired": 0
+  },
+  "operator_komutu": 21,
+  "acilis_no": [
+   2
+  ],
+  "gps_supheli": false,
+  "devam_etti": false,
+  "son_telemetri_s": 12.0,
+  "dongu_en_uzun_us": 241,
+  "kurallar": [
+   "dos"
+  ],
+  "olcum": [
+   "BENCH ascon_enc_us=55.6 ascon_dec_us=46.2 aesgcm_enc_us=60.3 ok=1 heap=272784 stack=5436"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "ad": "Komut geciktirme",
+ "seed": 42,
+ "loss": 0.02,
+ "attacks": [
+  {
+   "type": "delay",
+   "start_s": 6,
+   "duration_s": 20,
+   "hold": 4
+  }
+ ]
+}

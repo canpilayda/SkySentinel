@@ -1,0 +1,65 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkySentinel Yer İstasyonu</title>
+<style>
+:root{--page:#f9f9f9;--s:#fff;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--c1:#257de0;--c2:#f47230;--good:#0aac23;--warn:#fbb315;--crit:#dc3c3d;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--s:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--c1:#338ced;--c2:#e76624}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:14px 20px;background:var(--s);border-bottom:1px solid var(--grid)}
+h1{font-size:18px;margin:0}h2{font-size:14px;margin:0 0 8px}.muted{color:var(--ink2)}
+#durum{font-weight:600;padding:4px 12px;border-radius:6px;border:2px solid var(--axis)}
+#durum.ok{border-color:var(--good)}#durum.warn{border-color:var(--warn)}#durum.crit{border-color:var(--crit)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:14px;padding:14px 20px;max-width:1400px;margin:auto}
+@media(max-width:850px){main{grid-template-columns:minmax(0,1fr)}}
+section{background:var(--s);border:1px solid var(--grid);border-radius:8px;padding:14px;min-width:0}.col{display:grid;gap:14px;align-content:start;min-width:0}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px}.nums b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+svg{width:100%;height:280px;display:block}.leg{display:flex;gap:16px;font-size:13px;color:var(--ink2)}.leg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+ul{list-style:none;margin:0;padding:0}li{padding:8px 0;border-top:1px solid var(--grid)}li:first-child{border:0}
+button{font:inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--axis);background:var(--s);color:var(--ink);cursor:pointer}button.p{background:var(--c1);border-color:var(--c1);color:#fff}
+input{font:inherit;width:100px;padding:5px 8px;border-radius:6px;border:1px solid var(--axis);background:var(--page);color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:13px}td{padding:3px 0}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#ip{position:fixed;pointer-events:none;background:var(--s);border:1px solid var(--axis);border-radius:6px;padding:6px 10px;font-size:13px;display:none}
+</style>
+<header><h1>SkySentinel</h1><span id="ad" class="muted"></span><span id="durum">Bekleniyor</span><span id="evre"></span><span id="saat" class="muted"></span></header>
+<main><div class="col">
+<section class="nums" id="nums"></section>
+<section><h2>İrtifa (m), kalkış noktasına göre</h2><div class="leg"><span><i style="background:var(--c1)"></i>Barometre + IMU</span><span><i style="background:var(--c2)"></i>GPS</span></div><svg id="g"></svg></section>
+<section><h2>Bağlantı</h2><table id="link"></table></section></div>
+<div class="col"><section><h2>Operatör onayı bekleyen öneriler</h2><ul id="act"></ul></section>
+<section><h2>Alarmlar</h2><ul id="al"></ul></section><section><h2>Roket olayları</h2><ul id="ev"></ul></section></div></main><div id="ip"></div>
+<script>
+const $=i=>document.getElementById(i),E=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+let S=null,W=null,actKey='';
+const EV={PHASE:a=>['RAMPADA','MOTORLU','SÜZÜLME','İNİŞ','YERDE'][a],PYRO_ON:a=>'Paraşüt ateşlendi'+(a?' (yedek zamanlayıcı)':''),GPS_SUSPECT:()=>'Roket GPS\'i şüpheli buldu',RESUMED:()=>'Yeniden başladı, uçuşa kaldığı yerden devam',LINK_ALARM:a=>a?'Çöp paket alarmı':'Çöp paket alarmı bitti'};
+function chart(){const s=S.seri,g=$('g'),w=g.clientWidth,h=280,L=44,B=24,T=8,R=8;g.replaceChildren();if(s.length<2)return;
+ const n=(t,a,x)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;g.append(e);return e};
+ const ys=s.flatMap(p=>[p[1],p[2]]).filter(v=>v!=null),t0=s[0][0],t1=s[s.length-1][0];let lo=Math.min(0,...ys),hi=Math.max(20,...ys);
+ const st=[10,20,50,100,200,500,1000,5000].find(q=>(hi-lo)/q<=6)||10000;lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;
+ const X=t=>L+(t-t0)/(t1-t0||1)*(w-L-R),Y=v=>T+(hi-v)/(hi-lo)*(h-T-B);
+ for(let v=lo;v<=hi;v+=st){n('line',{x1:L,x2:w-R,y1:Y(v),y2:Y(v),stroke:v?'var(--grid)':'var(--axis)'});n('text',{x:L-6,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:'var(--ink2)'},v)}
+ const ts=[5,10,20,50].find(q=>(t1-t0)/q<=8)||100;for(let t=Math.ceil(t0/ts)*ts;t<=t1;t+=ts)n('text',{x:X(t),y:h-6,'text-anchor':'middle','font-size':12,fill:'var(--ink2)'},t+' s');
+ [[2,'--c2'],[1,'--c1']].forEach(([i,c])=>{let d='',m=1;s.forEach(p=>{if(p[i]==null){m=1;return}d+=(m?'M':'L')+X(p[0]).toFixed(1)+' '+Y(p[i]).toFixed(1);m=0});n('path',{d,fill:'none',stroke:`var(${c})`,'stroke-width':2,'stroke-linejoin':'round'})});
+ const cr=n('line',{y1:T,y2:h-B,stroke:'var(--axis)',visibility:'hidden'});W={s,X,cr,t0,t1,L,R,w}}
+$('g').onmousemove=e=>{if(!W)return;const x=e.offsetX,t=W.t0+(x-W.L)/(W.w-W.L-W.R)*(W.t1-W.t0);let p=W.s.reduce((a,b)=>Math.abs(b[0]-t)<Math.abs(a[0]-t)?b:a);W.cr.setAttribute('x1',W.X(p[0]));W.cr.setAttribute('x2',W.X(p[0]));W.cr.setAttribute('visibility','visible');
+ const i=$('ip');i.replaceChildren(E('div',p[0]+' s'),E('div','Barometre + IMU: '+p[1].toFixed(0)+' m'),E('div','GPS: '+(p[2]==null?'yok':p[2].toFixed(0)+' m')));i.style.display='block';i.style.left=Math.min(e.clientX+14,innerWidth-200)+'px';i.style.top=e.clientY+14+'px'};
+$('g').onmouseleave=()=>{$('ip').style.display='none';W&&W.cr.setAttribute('visibility','hidden')};
+async function post(p,b){const r=await fetch(p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});return r.json()}
+function acts(){const key=JSON.stringify(S.eylemler);if(key===actKey)return;actKey=key;const u=$('act');u.replaceChildren();
+ [...S.eylemler].reverse().forEach(a=>{const l=E('li');l.append(E('strong',a.komut+' '),E('span',a.durum,'muted'),E('div',a.gerekce));
+  if(a.durum==='onay bekliyor'){const p=E('input');p.type='password';p.placeholder='PIN';p.setAttribute('aria-label','Operatör PIN');const m=E('div','','muted'),d=E('div');d.style.cssText='display:flex;gap:8px;margin-top:8px';
+   const go=(ok)=>async()=>{const r=await post('/api/decide',{id:a.id,onay:ok,pin:p.value});if(r.hata)m.textContent=r.hata};
+   const y=E('button','Onayla','p'),n=E('button','Reddet');y.onclick=go(true);n.onclick=go(false);d.append(p,y,n);l.append(d,m)}
+  if(a.durum==='onaylandı'){const b=E('button','Şimdi gönder','p');b.onclick=()=>post('/api/send',{id:a.id});l.append(b)}
+  u.append(l)});if(!S.eylemler.length)u.append(E('li','Öneri yok','muted'))}
+function draw(){const m=S.tm,f=m?m.bayraklar:[],last=S.alarmlar[S.alarmlar.length-1],act=S.alarmlar.filter(a=>S.t-a.son_t<5);
+ $('ad').textContent=S.ad;$('saat').textContent=S.t.toFixed(1)+' s'+(S.bitti?' · uçuş bitti':'');$('evre').textContent=m?m.evre:'';
+ const d=$('durum');const link=act.some(a=>a.tur!=='gps'),gps=S.gps_kilitli||f.includes('GPS_SUSPECT');
+ d.className=S.hata||link?'crit':gps?'warn':m?'ok':'';d.textContent=S.hata?'⚠ Bağlantı hatası: '+S.hata:link?'⛔ SALDIRI':gps?'⚠ GPS GÜVENİLMEZ':m?'✓ NORMAL':'Bekleniyor';
+ const N=[['İrtifa',m&&m.irtifa_m.toFixed(0)+' m'],['Dikey hız',m&&m.dikey_hiz.toFixed(0)+' m/s'],['GPS irtifası',m&&(f.includes('GPS_FIX')?m.gps_irtifa_m.toFixed(0)+' m':'yok')],['Paraşüt',m&&(f.includes('PYRO_FIRED')?'Açıldı':'Kapalı')],['Güvenli mod',m&&(f.includes('SAFE_MODE')?'Açık':'Kapalı')]];
+ $('nums').replaceChildren(...N.map(([a,b])=>{const e=E('div',a,'muted');const v=E('b',b||'–');v.style.color='var(--ink)';e.append(v);return e}));
+ const b=S.baglanti,K=[['Doğrulanan telemetri',b.ok],['Kayıp paket',b.lost],['Yerde etiketi tutmayan',b.bad],['Son 2 s kayıp','%'+Math.round(100*b.son_2s_kayip_orani)],['Rokette geçersiz paket',b.arac_gecersiz_paket],['Rokette replay',b.arac_replay],['Rokette süresi geçmiş komut',b.arac_suresi_gecmis],['Son telemetrinin yaşı',(b.son_telemetri_yasi_s??'–')+' s']];
+ $('link').replaceChildren(...K.map(([a,c])=>{const r=E('tr');r.append(E('td',a),E('td',c??'–'));return r}));
+ $('al').replaceChildren(...(S.alarmlar.length?[...S.alarmlar].reverse().map(a=>{const l=E('li');l.append(E('strong',(a.tur==='gps'?'⚠ ':'⛔ ')+a.ad),E('div',a.neden),E('div',`${a.t}–${a.son_t} s · ${a.irtifa_m} m · ${a.evre} · ${a.kaynak}`,'muted'));return l}):[E('li','Alarm yok','muted')]));
+ $('ev').replaceChildren(...[...S.olaylar].reverse().map(e=>{const l=E('li');l.append(E('span',e.t+' s  ','muted'),E('span',EV[e.ad](e.arg)));return l}));
+ acts();chart()}
+async function tick(){try{S=await(await fetch('/api/state')).json();draw()}catch(e){$('durum').className='crit';$('durum').textContent='⚠ Yer istasyonu kapalı'}setTimeout(tick,S&&S.bitti?2000:300)}tick();
+</script></html>

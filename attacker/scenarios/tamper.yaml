@@ -1,7 +1,0 @@
-name: tamper
-description: Paketlerde rastgele bit çevirme.
-attack: tamper
-seed: 400
-duration_s: 60
-params: {start_s: 10, duration_s: 40, target: both, rate: 0.5}
-expected: "Bozulan tüm paketler etiket kontrolünde reddedilir."

@@ -1,0 +1,43 @@
+{
+ "kurcalama_paketi": 100000,
+ "kabul_edilen": 0,
+ "turler": {
+  "replay": 14157,
+  "bit": 14349,
+  "random": 14210,
+  "header": 14225,
+  "trunc": 14427,
+  "wrongkey": 14211,
+  "multi": 14421
+ },
+ "ucus_ici": {
+  "replay": {
+   "sent": 7228,
+   "accepted_attack": 0,
+   "rejected": 7198,
+   "ground_bad": 0,
+   "flights": 100
+  },
+  "delay": {
+   "sent": 3099,
+   "accepted_attack": 0,
+   "rejected": 3097,
+   "ground_bad": 0,
+   "flights": 100
+  },
+  "forge": {
+   "sent": 6526,
+   "accepted_attack": 0,
+   "rejected": 6511,
+   "ground_bad": 0,
+   "flights": 100
+  },
+  "tamper": {
+   "sent": 20575,
+   "accepted_attack": 0,
+   "rejected": 985,
+   "ground_bad": 19064,
+   "flights": 100
+  }
+ }
+}

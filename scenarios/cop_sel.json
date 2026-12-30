@@ -1,0 +1,13 @@
+{
+ "ad": "Çöp paket seli",
+ "seed": 42,
+ "loss": 0.02,
+ "attacks": [
+  {
+   "type": "flood",
+   "start_s": 6,
+   "duration_s": 20,
+   "pps": 60
+  }
+ ]
+}

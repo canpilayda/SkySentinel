@@ -1,0 +1,12 @@
+{
+ "ad": "Replay",
+ "seed": 42,
+ "loss": 0.02,
+ "attacks": [
+  {
+   "type": "replay",
+   "start_s": 6,
+   "duration_s": 20
+  }
+ ]
+}

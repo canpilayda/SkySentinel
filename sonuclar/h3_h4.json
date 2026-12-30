@@ -1,0 +1,778 @@
+{
+ "kural": {
+  "gps_kesinlik": 1.0,
+  "gps_duyarlilik": 0.793,
+  "gps_F1": 0.885,
+  "gps_F1_gorulen_turler": 0.84,
+  "yanlis_alarm_temiz_ucus": 0,
+  "temiz_ucus": 300,
+  "temiz_ucus_saati": 4.88,
+  "yanlis_alarm_saat_basina": 0.0,
+  "senaryolar": {
+   "ani irtifa": {
+    "n": 99,
+    "bulunan": 99,
+    "oran": 1.0,
+    "guven95": [
+     0.963,
+     1
+    ],
+    "gecikme_medyan_s": 1.0,
+    "gecikme_p95_s": 1.52,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "yavaş irtifa 1-3 m/s": {
+    "n": 100,
+    "bulunan": 93,
+    "oran": 0.93,
+    "guven95": [
+     0.863,
+     0.966
+    ],
+    "gecikme_medyan_s": 22.18,
+    "gecikme_p95_s": 43.42,
+    "ilk5s_orani": 0.0,
+    "yanlis_tur": 0
+   },
+   "yavaş irtifa 3-12 m/s": {
+    "n": 100,
+    "bulunan": 98,
+    "oran": 0.98,
+    "guven95": [
+     0.93,
+     0.994
+    ],
+    "gecikme_medyan_s": 8.7,
+    "gecikme_p95_s": 16.67,
+    "ilk5s_orani": 0.11,
+    "yanlis_tur": 0
+   },
+   "ani yatay": {
+    "n": 99,
+    "bulunan": 95,
+    "oran": 0.96,
+    "guven95": [
+     0.901,
+     0.984
+    ],
+    "gecikme_medyan_s": 1.0,
+    "gecikme_p95_s": 1.2,
+    "ilk5s_orani": 0.96,
+    "yanlis_tur": 0
+   },
+   "yavaş yatay 2-6 m/s": {
+    "n": 99,
+    "bulunan": 0,
+    "oran": 0.0,
+    "guven95": [
+     0,
+     0.037
+    ],
+    "gecikme_medyan_s": null,
+    "gecikme_p95_s": null,
+    "ilk5s_orani": 0.0,
+    "yanlis_tur": 0
+   },
+   "yavaş yatay 6-20 m/s": {
+    "n": 100,
+    "bulunan": 47,
+    "oran": 0.47,
+    "guven95": [
+     0.375,
+     0.567
+    ],
+    "gecikme_medyan_s": 0.9,
+    "gecikme_p95_s": 1.3,
+    "ilk5s_orani": 0.47,
+    "yanlis_tur": 0
+   },
+   "GÖRÜLMEMİŞ: donmuş konum": {
+    "n": 100,
+    "bulunan": 100,
+    "oran": 1.0,
+    "guven95": [
+     0.963,
+     1.0
+    ],
+    "gecikme_medyan_s": 2.0,
+    "gecikme_p95_s": 10.42,
+    "ilk5s_orani": 0.62,
+    "yanlis_tur": 0
+   },
+   "GÖRÜLMEMİŞ: gecikmeli sinyal": {
+    "n": 100,
+    "bulunan": 100,
+    "oran": 1.0,
+    "guven95": [
+     0.963,
+     1.0
+    ],
+    "gecikme_medyan_s": 1.0,
+    "gecikme_p95_s": 1.2,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "karıştırma": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 2.1,
+    "gecikme_p95_s": 3.69,
+    "ilk5s_orani": 0.96,
+    "yanlis_tur": 0
+   },
+   "çöp paket seli": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 1.1,
+    "gecikme_p95_s": 1.3,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "replay": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 0.9,
+    "gecikme_p95_s": 1.1,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "geciktirme": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 6.0,
+    "gecikme_p95_s": 6.8,
+    "ilk5s_orani": 0.12,
+    "yanlis_tur": 0
+   },
+   "sahte komut": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 0.9,
+    "gecikme_p95_s": 1.1,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "veri bozma": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 1.0,
+    "gecikme_p95_s": 1.46,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   }
+  }
+ },
+ "isolation_forest": {
+  "gps_kesinlik": 0.978,
+  "gps_duyarlilik": 0.444,
+  "gps_F1": 0.611,
+  "gps_F1_gorulen_turler": 0.425,
+  "yanlis_alarm_temiz_ucus": 8,
+  "temiz_ucus": 300,
+  "temiz_ucus_saati": 4.88,
+  "yanlis_alarm_saat_basina": 1.64,
+  "senaryolar": {
+   "ani irtifa": {
+    "n": 99,
+    "bulunan": 39,
+    "oran": 0.394,
+    "guven95": [
+     0.303,
+     0.492
+    ],
+    "gecikme_medyan_s": 1.1,
+    "gecikme_p95_s": 7.3,
+    "ilk5s_orani": 0.323,
+    "yanlis_tur": 2
+   },
+   "yavaş irtifa 1-3 m/s": {
+    "n": 100,
+    "bulunan": 3,
+    "oran": 0.03,
+    "guven95": [
+     0.01,
+     0.085
+    ],
+    "gecikme_medyan_s": 6.9,
+    "gecikme_p95_s": 14.73,
+    "ilk5s_orani": 0.0,
+    "yanlis_tur": 0
+   },
+   "yavaş irtifa 3-12 m/s": {
+    "n": 100,
+    "bulunan": 66,
+    "oran": 0.66,
+    "guven95": [
+     0.563,
+     0.745
+    ],
+    "gecikme_medyan_s": 8.35,
+    "gecikme_p95_s": 40.46,
+    "ilk5s_orani": 0.08,
+    "yanlis_tur": 0
+   },
+   "ani yatay": {
+    "n": 99,
+    "bulunan": 1,
+    "oran": 0.01,
+    "guven95": [
+     0.002,
+     0.055
+    ],
+    "gecikme_medyan_s": 0.1,
+    "gecikme_p95_s": 0.1,
+    "ilk5s_orani": 0.01,
+    "yanlis_tur": 0
+   },
+   "yavaş yatay 2-6 m/s": {
+    "n": 99,
+    "bulunan": 6,
+    "oran": 0.061,
+    "guven95": [
+     0.028,
+     0.126
+    ],
+    "gecikme_medyan_s": 1.3,
+    "gecikme_p95_s": 7.97,
+    "ilk5s_orani": 0.051,
+    "yanlis_tur": 3
+   },
+   "yavaş yatay 6-20 m/s": {
+    "n": 100,
+    "bulunan": 47,
+    "oran": 0.47,
+    "guven95": [
+     0.375,
+     0.567
+    ],
+    "gecikme_medyan_s": 0.9,
+    "gecikme_p95_s": 1.17,
+    "ilk5s_orani": 0.46,
+    "yanlis_tur": 2
+   },
+   "GÖRÜLMEMİŞ: donmuş konum": {
+    "n": 100,
+    "bulunan": 99,
+    "oran": 0.99,
+    "guven95": [
+     0.946,
+     0.998
+    ],
+    "gecikme_medyan_s": 3.9,
+    "gecikme_p95_s": 9.82,
+    "ilk5s_orani": 0.61,
+    "yanlis_tur": 0
+   },
+   "GÖRÜLMEMİŞ: gecikmeli sinyal": {
+    "n": 100,
+    "bulunan": 84,
+    "oran": 0.84,
+    "guven95": [
+     0.756,
+     0.899
+    ],
+    "gecikme_medyan_s": 1.0,
+    "gecikme_p95_s": 2.35,
+    "ilk5s_orani": 0.83,
+    "yanlis_tur": 2
+   },
+   "karıştırma": {
+    "n": 50,
+    "bulunan": 4,
+    "oran": 0.08,
+    "guven95": [
+     0.032,
+     0.188
+    ],
+    "gecikme_medyan_s": 5.5,
+    "gecikme_p95_s": 8.96,
+    "ilk5s_orani": 0.04,
+    "yanlis_tur": 0
+   },
+   "çöp paket seli": {
+    "n": 50,
+    "bulunan": 0,
+    "oran": 0.0,
+    "guven95": [
+     0,
+     0.071
+    ],
+    "gecikme_medyan_s": null,
+    "gecikme_p95_s": null,
+    "ilk5s_orani": 0.0,
+    "yanlis_tur": 0
+   },
+   "replay": {
+    "n": 50,
+    "bulunan": 1,
+    "oran": 0.02,
+    "guven95": [
+     0.004,
+     0.105
+    ],
+    "gecikme_medyan_s": 2.1,
+    "gecikme_p95_s": 2.1,
+    "ilk5s_orani": 0.02,
+    "yanlis_tur": 0
+   },
+   "geciktirme": {
+    "n": 50,
+    "bulunan": 0,
+    "oran": 0.0,
+    "guven95": [
+     0,
+     0.071
+    ],
+    "gecikme_medyan_s": null,
+    "gecikme_p95_s": null,
+    "ilk5s_orani": 0.0,
+    "yanlis_tur": 1
+   },
+   "sahte komut": {
+    "n": 50,
+    "bulunan": 0,
+    "oran": 0.0,
+    "guven95": [
+     0,
+     0.071
+    ],
+    "gecikme_medyan_s": null,
+    "gecikme_p95_s": null,
+    "ilk5s_orani": 0.0,
+    "yanlis_tur": 1
+   },
+   "veri bozma": {
+    "n": 50,
+    "bulunan": 0,
+    "oran": 0.0,
+    "guven95": [
+     0,
+     0.071
+    ],
+    "gecikme_medyan_s": null,
+    "gecikme_p95_s": null,
+    "ilk5s_orani": 0.0,
+    "yanlis_tur": 0
+   }
+  }
+ },
+ "random_forest": {
+  "gps_kesinlik": 0.995,
+  "gps_duyarlilik": 0.704,
+  "gps_F1": 0.824,
+  "gps_F1_gorulen_turler": 0.751,
+  "yanlis_alarm_temiz_ucus": 3,
+  "temiz_ucus": 300,
+  "temiz_ucus_saati": 4.88,
+  "yanlis_alarm_saat_basina": 0.61,
+  "senaryolar": {
+   "ani irtifa": {
+    "n": 99,
+    "bulunan": 98,
+    "oran": 0.99,
+    "guven95": [
+     0.945,
+     0.998
+    ],
+    "gecikme_medyan_s": 1.0,
+    "gecikme_p95_s": 2.11,
+    "ilk5s_orani": 0.98,
+    "yanlis_tur": 0
+   },
+   "yavaş irtifa 1-3 m/s": {
+    "n": 100,
+    "bulunan": 97,
+    "oran": 0.97,
+    "guven95": [
+     0.915,
+     0.99
+    ],
+    "gecikme_medyan_s": 11.5,
+    "gecikme_p95_s": 30.76,
+    "ilk5s_orani": 0.07,
+    "yanlis_tur": 0
+   },
+   "yavaş irtifa 3-12 m/s": {
+    "n": 100,
+    "bulunan": 98,
+    "oran": 0.98,
+    "guven95": [
+     0.93,
+     0.994
+    ],
+    "gecikme_medyan_s": 3.0,
+    "gecikme_p95_s": 9.83,
+    "ilk5s_orani": 0.75,
+    "yanlis_tur": 1
+   },
+   "ani yatay": {
+    "n": 99,
+    "bulunan": 0,
+    "oran": 0.0,
+    "guven95": [
+     0,
+     0.037
+    ],
+    "gecikme_medyan_s": null,
+    "gecikme_p95_s": null,
+    "ilk5s_orani": 0.0,
+    "yanlis_tur": 0
+   },
+   "yavaş yatay 2-6 m/s": {
+    "n": 99,
+    "bulunan": 3,
+    "oran": 0.03,
+    "guven95": [
+     0.01,
+     0.085
+    ],
+    "gecikme_medyan_s": 4.5,
+    "gecikme_p95_s": 10.08,
+    "ilk5s_orani": 0.02,
+    "yanlis_tur": 0
+   },
+   "yavaş yatay 6-20 m/s": {
+    "n": 100,
+    "bulunan": 64,
+    "oran": 0.64,
+    "guven95": [
+     0.542,
+     0.727
+    ],
+    "gecikme_medyan_s": 1.0,
+    "gecikme_p95_s": 4.33,
+    "ilk5s_orani": 0.62,
+    "yanlis_tur": 1
+   },
+   "GÖRÜLMEMİŞ: donmuş konum": {
+    "n": 100,
+    "bulunan": 100,
+    "oran": 1.0,
+    "guven95": [
+     0.963,
+     1.0
+    ],
+    "gecikme_medyan_s": 3.3,
+    "gecikme_p95_s": 8.0,
+    "ilk5s_orani": 0.78,
+    "yanlis_tur": 1
+   },
+   "GÖRÜLMEMİŞ: gecikmeli sinyal": {
+    "n": 100,
+    "bulunan": 100,
+    "oran": 1.0,
+    "guven95": [
+     0.963,
+     1.0
+    ],
+    "gecikme_medyan_s": 1.0,
+    "gecikme_p95_s": 1.6,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "karıştırma": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 1.4,
+    "gecikme_p95_s": 2.0,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "çöp paket seli": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 1.1,
+    "gecikme_p95_s": 1.35,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "replay": {
+    "n": 50,
+    "bulunan": 43,
+    "oran": 0.86,
+    "guven95": [
+     0.738,
+     0.93
+    ],
+    "gecikme_medyan_s": 2.4,
+    "gecikme_p95_s": 15.06,
+    "ilk5s_orani": 0.52,
+    "yanlis_tur": 1
+   },
+   "geciktirme": {
+    "n": 50,
+    "bulunan": 26,
+    "oran": 0.52,
+    "guven95": [
+     0.385,
+     0.652
+    ],
+    "gecikme_medyan_s": 9.75,
+    "gecikme_p95_s": 19.17,
+    "ilk5s_orani": 0.04,
+    "yanlis_tur": 0
+   },
+   "sahte komut": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 0.9,
+    "gecikme_p95_s": 1.1,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "veri bozma": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 1.0,
+    "gecikme_p95_s": 1.46,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   }
+  }
+ },
+ "birlesik": {
+  "gps_kesinlik": 0.995,
+  "gps_duyarlilik": 0.828,
+  "gps_F1": 0.904,
+  "gps_F1_gorulen_turler": 0.868,
+  "yanlis_alarm_temiz_ucus": 3,
+  "temiz_ucus": 300,
+  "temiz_ucus_saati": 4.88,
+  "yanlis_alarm_saat_basina": 0.61,
+  "senaryolar": {
+   "ani irtifa": {
+    "n": 99,
+    "bulunan": 99,
+    "oran": 1.0,
+    "guven95": [
+     0.963,
+     1
+    ],
+    "gecikme_medyan_s": 1.0,
+    "gecikme_p95_s": 1.52,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "yavaş irtifa 1-3 m/s": {
+    "n": 100,
+    "bulunan": 97,
+    "oran": 0.97,
+    "guven95": [
+     0.915,
+     0.99
+    ],
+    "gecikme_medyan_s": 11.5,
+    "gecikme_p95_s": 30.76,
+    "ilk5s_orani": 0.07,
+    "yanlis_tur": 0
+   },
+   "yavaş irtifa 3-12 m/s": {
+    "n": 100,
+    "bulunan": 98,
+    "oran": 0.98,
+    "guven95": [
+     0.93,
+     0.994
+    ],
+    "gecikme_medyan_s": 3.0,
+    "gecikme_p95_s": 9.83,
+    "ilk5s_orani": 0.75,
+    "yanlis_tur": 1
+   },
+   "ani yatay": {
+    "n": 99,
+    "bulunan": 95,
+    "oran": 0.96,
+    "guven95": [
+     0.901,
+     0.984
+    ],
+    "gecikme_medyan_s": 1.0,
+    "gecikme_p95_s": 1.2,
+    "ilk5s_orani": 0.96,
+    "yanlis_tur": 0
+   },
+   "yavaş yatay 2-6 m/s": {
+    "n": 99,
+    "bulunan": 3,
+    "oran": 0.03,
+    "guven95": [
+     0.01,
+     0.085
+    ],
+    "gecikme_medyan_s": 4.5,
+    "gecikme_p95_s": 10.08,
+    "ilk5s_orani": 0.02,
+    "yanlis_tur": 0
+   },
+   "yavaş yatay 6-20 m/s": {
+    "n": 100,
+    "bulunan": 67,
+    "oran": 0.67,
+    "guven95": [
+     0.573,
+     0.754
+    ],
+    "gecikme_medyan_s": 0.9,
+    "gecikme_p95_s": 4.08,
+    "ilk5s_orani": 0.65,
+    "yanlis_tur": 1
+   },
+   "GÖRÜLMEMİŞ: donmuş konum": {
+    "n": 100,
+    "bulunan": 100,
+    "oran": 1.0,
+    "guven95": [
+     0.963,
+     1.0
+    ],
+    "gecikme_medyan_s": 1.9,
+    "gecikme_p95_s": 6.4,
+    "ilk5s_orani": 0.88,
+    "yanlis_tur": 0
+   },
+   "GÖRÜLMEMİŞ: gecikmeli sinyal": {
+    "n": 100,
+    "bulunan": 100,
+    "oran": 1.0,
+    "guven95": [
+     0.963,
+     1.0
+    ],
+    "gecikme_medyan_s": 1.0,
+    "gecikme_p95_s": 1.2,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "karıştırma": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 1.4,
+    "gecikme_p95_s": 2.0,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "çöp paket seli": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 1.1,
+    "gecikme_p95_s": 1.3,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "replay": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 0.9,
+    "gecikme_p95_s": 1.1,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "geciktirme": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 6.0,
+    "gecikme_p95_s": 6.8,
+    "ilk5s_orani": 0.12,
+    "yanlis_tur": 0
+   },
+   "sahte komut": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 0.9,
+    "gecikme_p95_s": 1.1,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   },
+   "veri bozma": {
+    "n": 50,
+    "bulunan": 50,
+    "oran": 1.0,
+    "guven95": [
+     0.929,
+     1
+    ],
+    "gecikme_medyan_s": 1.0,
+    "gecikme_p95_s": 1.46,
+    "ilk5s_orani": 1.0,
+    "yanlis_tur": 0
+   }
+  }
+ }
+}

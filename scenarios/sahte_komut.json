@@ -1,0 +1,12 @@
+{
+ "ad": "Sahte komut",
+ "seed": 42,
+ "loss": 0.02,
+ "attacks": [
+  {
+   "type": "forge",
+   "start_s": 6,
+   "duration_s": 20
+  }
+ ]
+}

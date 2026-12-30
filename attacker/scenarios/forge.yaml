@@ -1,7 +1,0 @@
-name: forge
-description: Anahtarsız sahte komut (rastgele etiket).
-attack: forge
-seed: 300
-duration_s: 60
-params: {start_s: 10, duration_s: 40, mode: random_tag, interval_s: 0.5}
-expected: "Etiket reddeder; eşik aşılınca kötüye kullanım kilidi devreye girer."

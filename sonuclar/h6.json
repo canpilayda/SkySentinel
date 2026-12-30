@@ -1,0 +1,173 @@
+{
+ "sinir_s": 1.0,
+ "senaryolar": {
+  "saldırısız": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 100,
+   "guven95": [
+    0.963,
+    1.0
+   ],
+   "hata_medyan_s": 0.06,
+   "hata_en_erken_s": 0.02,
+   "hata_en_gec_s": 0.1
+  },
+  "sahte GPS (ani irtifa)": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 100,
+   "guven95": [
+    0.963,
+    1.0
+   ],
+   "hata_medyan_s": 0.06,
+   "hata_en_erken_s": 0.02,
+   "hata_en_gec_s": 0.1
+  },
+  "sahte GPS (donmuş)": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 100,
+   "guven95": [
+    0.963,
+    1.0
+   ],
+   "hata_medyan_s": 0.06,
+   "hata_en_erken_s": 0.02,
+   "hata_en_gec_s": 0.1
+  },
+  "tam karıştırma": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 100,
+   "guven95": [
+    0.963,
+    1.0
+   ],
+   "hata_medyan_s": 0.06,
+   "hata_en_erken_s": 0.02,
+   "hata_en_gec_s": 0.1
+  },
+  "çöp paket seli": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 100,
+   "guven95": [
+    0.963,
+    1.0
+   ],
+   "hata_medyan_s": 0.06,
+   "hata_en_erken_s": 0.02,
+   "hata_en_gec_s": 0.1
+  },
+  "sahte komut": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 100,
+   "guven95": [
+    0.963,
+    1.0
+   ],
+   "hata_medyan_s": 0.06,
+   "hata_en_erken_s": 0.02,
+   "hata_en_gec_s": 0.1
+  },
+  "replay": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 100,
+   "guven95": [
+    0.963,
+    1.0
+   ],
+   "hata_medyan_s": 0.06,
+   "hata_en_erken_s": 0.02,
+   "hata_en_gec_s": 0.1
+  },
+  "veri bozma": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 100,
+   "guven95": [
+    0.963,
+    1.0
+   ],
+   "hata_medyan_s": 0.06,
+   "hata_en_erken_s": 0.02,
+   "hata_en_gec_s": 0.1
+  },
+  "hepsi birden": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 100,
+   "guven95": [
+    0.963,
+    1.0
+   ],
+   "hata_medyan_s": 0.06,
+   "hata_en_erken_s": 0.02,
+   "hata_en_gec_s": 0.1
+  },
+  "ARIZA: şifreleme/telsiz çöktü": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 100,
+   "guven95": [
+    0.963,
+    1.0
+   ],
+   "hata_medyan_s": 0.06,
+   "hata_en_erken_s": 0.02,
+   "hata_en_gec_s": 0.1
+  },
+  "ARIZA: uçuşta yeniden başlama": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 100,
+   "guven95": [
+    0.963,
+    1.0
+   ],
+   "hata_medyan_s": 0.02,
+   "hata_en_erken_s": -0.04,
+   "hata_en_gec_s": 0.1
+  },
+  "ARIZA: IMU dondu": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 100,
+   "guven95": [
+    0.963,
+    1.0
+   ],
+   "hata_medyan_s": 0.0,
+   "hata_en_erken_s": -0.08,
+   "hata_en_gec_s": 0.08
+  },
+  "ARIZA: barometre öldü": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 39,
+   "guven95": [
+    0.3,
+    0.488
+   ],
+   "hata_medyan_s": 1.21,
+   "hata_en_erken_s": -0.76,
+   "hata_en_gec_s": 7.72
+  },
+  "ARIZA: IMU + barometre öldü": {
+   "ucus": 100,
+   "acildi": 100,
+   "sinir_icinde": 17,
+   "guven95": [
+    0.109,
+    0.255
+   ],
+   "hata_medyan_s": 1.96,
+   "hata_en_erken_s": 0.14,
+   "hata_en_gec_s": 8.38
+  }
+ }
+}

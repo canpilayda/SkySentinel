@@ -1,0 +1,12 @@
+{
+ "ad": "Uçuşta yeniden başlama",
+ "seed": 42,
+ "loss": 0.02,
+ "attacks": [],
+ "faults": [
+  {
+   "type": "reboot",
+   "at": 4
+  }
+ ]
+}

@@ -1,16 +1,7 @@
-# Kurulum: python -m venv .venv && source .venv/bin/activate
-#          pip install -r requirements.txt && pip install -e .
-pyserial>=3.5
-pymavlink>=2.4.40
-numpy>=1.26
-pandas>=2.1
-scikit-learn>=1.4
-joblib>=1.3
-pyyaml>=6.0
-streamlit>=1.35
-plotly>=5.20
-mcp>=2.0,<3
-pytest>=8
-# İsteğe bağlı: xgboost>=2.0
-# NOT: Ascon için PyPI'daki "ascon" paketini KURMA (eski sürüm).
-#      SP 800-232 uyumlu pyascon common/third_party/ içinde hazır.
+numpy
+scikit-learn==1.10.0
+joblib
+pyserial
+mcp
+pytest
+ziglang; platform_system == "Windows"

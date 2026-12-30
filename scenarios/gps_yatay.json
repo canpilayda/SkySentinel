@@ -1,0 +1,13 @@
+{
+ "ad": "GPS sahteciliği: ani yatay",
+ "seed": 42,
+ "loss": 0.02,
+ "attacks": [
+  {
+   "type": "gps_spoof",
+   "mode": "jump_h",
+   "size": 150,
+   "start_s": 12
+  }
+ ]
+}

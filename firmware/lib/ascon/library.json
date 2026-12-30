@@ -1,8 +1,1 @@
-{
-  "name": "ascon",
-  "version": "1.3.0",
-  "description": "Ascon-AEAD128 (NIST SP 800-232) referans C uygulaması (ascon-c, CC0)",
-  "frameworks": "*",
-  "platforms": "*",
-  "build": { "flags": ["-O2"] }
-}
+{"name": "ascon", "version": "1.3.0", "description": "Ascon-AEAD128 (NIST SP 800-232), ascon-c opt32", "license": "CC0-1.0"}

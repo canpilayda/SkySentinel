@@ -1,0 +1,13 @@
+{
+ "ad": "Veri bozma",
+ "seed": 42,
+ "loss": 0.02,
+ "attacks": [
+  {
+   "type": "tamper",
+   "start_s": 6,
+   "duration_s": 20,
+   "rate": 0.3
+  }
+ ]
+}

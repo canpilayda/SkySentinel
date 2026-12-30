@@ -1,0 +1,10 @@
+{
+ "ad": "Dinleme",
+ "seed": 42,
+ "loss": 0.02,
+ "attacks": [
+  {
+   "type": "eavesdrop"
+  }
+ ]
+}

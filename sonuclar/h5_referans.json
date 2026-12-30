@@ -1,0 +1,873 @@
+{
+ "ozet": {
+  "kural_anlik": {
+   "dogru": 80,
+   "toplam": 120,
+   "oran": 0.667,
+   "guven95": [
+    0.578,
+    0.745
+   ]
+  },
+  "ml_anlik": {
+   "dogru": 82,
+   "toplam": 120,
+   "oran": 0.683,
+   "guven95": [
+    0.596,
+    0.76
+   ]
+  },
+  "istasyon": {
+   "dogru": 100,
+   "toplam": 120,
+   "oran": 0.833,
+   "guven95": [
+    0.757,
+    0.889
+   ]
+  }
+ },
+ "olaylar": [
+  {
+   "gercek": "normal",
+   "saldiri": "yok",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "eavesdrop",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_alt",
+   "kural_anlik": "gps",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "freeze",
+   "kural_anlik": "normal",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "jam",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "flood",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "replay",
+   "saldiri": "replay",
+   "kural_anlik": "replay",
+   "ml_anlik": "normal",
+   "istasyon": "replay"
+  },
+  {
+   "gercek": "forged",
+   "saldiri": "forge",
+   "kural_anlik": "forged",
+   "ml_anlik": "forged",
+   "istasyon": "forged"
+  },
+  {
+   "gercek": "tamper",
+   "saldiri": "tamper",
+   "kural_anlik": "tamper",
+   "ml_anlik": "tamper",
+   "istasyon": "tamper"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "yok",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "eavesdrop",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_alt",
+   "kural_anlik": "gps",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "freeze",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "jam",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "flood",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "replay",
+   "saldiri": "replay",
+   "kural_anlik": "replay",
+   "ml_anlik": "normal",
+   "istasyon": "replay"
+  },
+  {
+   "gercek": "forged",
+   "saldiri": "forge",
+   "kural_anlik": "forged",
+   "ml_anlik": "forged",
+   "istasyon": "forged"
+  },
+  {
+   "gercek": "tamper",
+   "saldiri": "tamper",
+   "kural_anlik": "tamper",
+   "ml_anlik": "tamper",
+   "istasyon": "tamper"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "yok",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "eavesdrop",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_alt",
+   "kural_anlik": "gps",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "freeze",
+   "kural_anlik": "gps",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "jam",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "flood",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "replay",
+   "saldiri": "replay",
+   "kural_anlik": "replay",
+   "ml_anlik": "normal",
+   "istasyon": "replay"
+  },
+  {
+   "gercek": "forged",
+   "saldiri": "forge",
+   "kural_anlik": "forged",
+   "ml_anlik": "forged",
+   "istasyon": "forged"
+  },
+  {
+   "gercek": "tamper",
+   "saldiri": "tamper",
+   "kural_anlik": "tamper",
+   "ml_anlik": "tamper",
+   "istasyon": "tamper"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "yok",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "eavesdrop",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_alt",
+   "kural_anlik": "gps",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "freeze",
+   "kural_anlik": "gps",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "jam",
+   "kural_anlik": "normal",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "flood",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "replay",
+   "saldiri": "replay",
+   "kural_anlik": "replay",
+   "ml_anlik": "normal",
+   "istasyon": "replay"
+  },
+  {
+   "gercek": "forged",
+   "saldiri": "forge",
+   "kural_anlik": "forged",
+   "ml_anlik": "forged",
+   "istasyon": "forged"
+  },
+  {
+   "gercek": "tamper",
+   "saldiri": "tamper",
+   "kural_anlik": "tamper",
+   "ml_anlik": "tamper",
+   "istasyon": "tamper"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "yok",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "eavesdrop",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "freeze",
+   "kural_anlik": "gps",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "jam",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "flood",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "replay",
+   "saldiri": "replay",
+   "kural_anlik": "replay",
+   "ml_anlik": "normal",
+   "istasyon": "replay"
+  },
+  {
+   "gercek": "forged",
+   "saldiri": "forge",
+   "kural_anlik": "forged",
+   "ml_anlik": "forged",
+   "istasyon": "forged"
+  },
+  {
+   "gercek": "tamper",
+   "saldiri": "tamper",
+   "kural_anlik": "tamper",
+   "ml_anlik": "tamper",
+   "istasyon": "tamper"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "yok",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "eavesdrop",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "freeze",
+   "kural_anlik": "gps",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "jam",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "flood",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "replay",
+   "saldiri": "replay",
+   "kural_anlik": "replay",
+   "ml_anlik": "replay",
+   "istasyon": "replay"
+  },
+  {
+   "gercek": "forged",
+   "saldiri": "forge",
+   "kural_anlik": "forged",
+   "ml_anlik": "forged",
+   "istasyon": "forged"
+  },
+  {
+   "gercek": "tamper",
+   "saldiri": "tamper",
+   "kural_anlik": "tamper",
+   "ml_anlik": "tamper",
+   "istasyon": "tamper"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "yok",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "eavesdrop",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_alt",
+   "kural_anlik": "gps",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "freeze",
+   "kural_anlik": "gps",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "jam",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "flood",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "replay",
+   "saldiri": "replay",
+   "kural_anlik": "replay",
+   "ml_anlik": "replay",
+   "istasyon": "replay"
+  },
+  {
+   "gercek": "forged",
+   "saldiri": "forge",
+   "kural_anlik": "forged",
+   "ml_anlik": "forged",
+   "istasyon": "forged"
+  },
+  {
+   "gercek": "tamper",
+   "saldiri": "tamper",
+   "kural_anlik": "tamper",
+   "ml_anlik": "tamper",
+   "istasyon": "tamper"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "yok",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "eavesdrop",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_alt",
+   "kural_anlik": "gps",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "freeze",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "jam",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "flood",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "replay",
+   "saldiri": "replay",
+   "kural_anlik": "replay",
+   "ml_anlik": "replay",
+   "istasyon": "replay"
+  },
+  {
+   "gercek": "forged",
+   "saldiri": "forge",
+   "kural_anlik": "forged",
+   "ml_anlik": "forged",
+   "istasyon": "forged"
+  },
+  {
+   "gercek": "tamper",
+   "saldiri": "tamper",
+   "kural_anlik": "tamper",
+   "ml_anlik": "tamper",
+   "istasyon": "tamper"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "yok",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "eavesdrop",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "freeze",
+   "kural_anlik": "normal",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "jam",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "flood",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "replay",
+   "saldiri": "replay",
+   "kural_anlik": "replay",
+   "ml_anlik": "normal",
+   "istasyon": "replay"
+  },
+  {
+   "gercek": "forged",
+   "saldiri": "forge",
+   "kural_anlik": "forged",
+   "ml_anlik": "forged",
+   "istasyon": "forged"
+  },
+  {
+   "gercek": "tamper",
+   "saldiri": "tamper",
+   "kural_anlik": "tamper",
+   "ml_anlik": "tamper",
+   "istasyon": "tamper"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "yok",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "normal",
+   "saldiri": "eavesdrop",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "gps",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_alt",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "jump_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "gps"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "slow_h",
+   "kural_anlik": "normal",
+   "ml_anlik": "normal",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "gps",
+   "saldiri": "freeze",
+   "kural_anlik": "normal",
+   "ml_anlik": "gps",
+   "istasyon": "normal"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "jam",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "dos",
+   "saldiri": "flood",
+   "kural_anlik": "dos",
+   "ml_anlik": "dos",
+   "istasyon": "dos"
+  },
+  {
+   "gercek": "replay",
+   "saldiri": "replay",
+   "kural_anlik": "replay",
+   "ml_anlik": "normal",
+   "istasyon": "replay"
+  },
+  {
+   "gercek": "forged",
+   "saldiri": "forge",
+   "kural_anlik": "forged",
+   "ml_anlik": "forged",
+   "istasyon": "forged"
+  },
+  {
+   "gercek": "tamper",
+   "saldiri": "tamper",
+   "kural_anlik": "tamper",
+   "ml_anlik": "tamper",
+   "istasyon": "tamper"
+  }
+ ]
+}

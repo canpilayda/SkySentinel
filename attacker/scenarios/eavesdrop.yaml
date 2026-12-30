@@ -1,7 +1,0 @@
-name: eavesdrop
-description: Saldırgan kanaldaki tüm paketleri kaydeder.
-attack: eavesdrop
-seed: 100
-duration_s: 60
-params: {start_s: 5, duration_s: 50}
-expected: "İçerik okunamaz; yalnızca açık başlık (sayaç, tip) görülür."

@@ -1,0 +1,13 @@
+{
+ "ad": "Karıştırma",
+ "seed": 42,
+ "loss": 0.02,
+ "attacks": [
+  {
+   "type": "jam",
+   "start_s": 6,
+   "duration_s": 20,
+   "drop": 0.7
+  }
+ ]
+}
